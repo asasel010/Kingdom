@@ -1,3 +1,6 @@
+package gemMine;
+
+//multiton
 public enum Gem {
     DIAMOND("Diamond", 1000),
     RUBY("Ruby", 500),
@@ -20,5 +23,10 @@ public enum Gem {
 
     public int getValue() {
         return value;
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }

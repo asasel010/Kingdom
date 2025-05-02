@@ -1,3 +1,6 @@
+package utils;
+
+//singleton logger
 public class Catalogue {
     private static Catalogue instance;
 
@@ -10,7 +13,7 @@ public class Catalogue {
         return instance;
     }
 
-    public synchronized void log(String message) {
+    public static synchronized void log(String message) {
         System.out.println("[" + java.time.LocalDateTime.now() + "] " + message);
     }
 }

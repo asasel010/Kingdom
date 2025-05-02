@@ -1,3 +1,7 @@
+package treasureRoom;
+
+import gemMine.Gem;
+
 import java.util.List;
 
 public interface TreasureRoomDoor {
