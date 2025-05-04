@@ -1,24 +1,34 @@
 package app;
 
 import gemMine.*;
+import treasureRoom.*;
 import utils.Catalogue;
 
 public class Main {
     public static void main(String[] args) {
-        GemDeposit deposit = new GemDeposit(10); // Max 10 gems at once
+        TreasureRoom treasureRoom = new TreasureRoom();
+        TreasureRoomDoor guardedTreasureRoom = new TreasureRoomGuard(treasureRoom);
+
+        GemDeposit deposit = new GemDeposit(10);
         MiningStrategy strategy1 = new SlowMiningStrategy();
         MiningStrategy strategy2 = new FastMiningStrategy();
 
         Thread worker1 = new Thread(new GemMineWorker(deposit, strategy1), "Worker-1");
         Thread worker2 = new Thread(new GemMineWorker(deposit, strategy2), "Worker-2");
 
-        Thread transporter1 = new Thread(new GemTransporter(deposit), "Transporter-1");
-        Thread transporter2 = new Thread(new GemTransporter(deposit), "Transporter-2");
+        Thread transporter1 = new Thread(new GemTransporter(deposit, guardedTreasureRoom, "Transporter-1"));
+        Thread transporter2 = new Thread(new GemTransporter(deposit, guardedTreasureRoom, "Transporter-2"));
+
+        Thread accountant1 = new Thread(new Accountant(guardedTreasureRoom, "Accountant-1"));
+
+        Thread king = new Thread(new King(guardedTreasureRoom));
 
         worker1.start();
         worker2.start();
         transporter1.start();
         transporter2.start();
+        accountant1.start();
+        king.start();
 
         try {
             Thread.sleep(100000);

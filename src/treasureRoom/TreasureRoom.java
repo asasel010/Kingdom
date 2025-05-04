@@ -1,6 +1,7 @@
 package treasureRoom;
 
 import gemMine.Gem;
+import utils.Catalogue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,29 +14,27 @@ public class TreasureRoom implements TreasureRoomDoor {
     }
 
     // access methods
-
     public synchronized void acquireReadAccess(String actorName) {
-        // note in the catalogue a person entered
+        Catalogue.log(actorName + " has entered");
     }
 
     public synchronized void acquireWriteAccess(String actorName) {
-        // note in the catalogue a person entered
+        Catalogue.log(actorName + " has entered");
     }
 
     public synchronized void releaseReadAccess(String actorName) {
-        // note in the catalogue a person left
+        Catalogue.log(actorName + " has left");
     }
 
     public synchronized void releaseWriteAccess(String actorName) {
-        // note in the catalogue a person left
+        Catalogue.log(actorName + " has left");
     }
 
     // interact methods
-
     public Gem retrieveValuable() {
         Gem v = null;
-        if (gems.size() > 0) {
-            v = gems.remove(0);
+        if (!gems.isEmpty()) {
+            v = gems.removeFirst();
         }
         return v;
     }
