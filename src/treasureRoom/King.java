@@ -26,10 +26,10 @@ public class King implements Runnable {
 
             treasureRoom.acquireWriteAccess(name);
             try {
+                Thread.sleep(10000);
                 List<Gem> takenGems = new ArrayList<>();
                 int gatheredValue = 0;
                 Gem gem;
-
 
                 while ((gem = treasureRoom.retrieveValuable()) != null) {
                     takenGems.add(gem);
@@ -52,8 +52,6 @@ public class King implements Runnable {
                     }
                 }
                 treasureRoom.releaseWriteAccess(name);
-
-                Thread.sleep(10000);
             } catch (InterruptedException e) {
                 Catalogue.log(name + " was interrupted while preparing the party.");
                 Thread.currentThread().interrupt();

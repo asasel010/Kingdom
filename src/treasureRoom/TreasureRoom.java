@@ -15,19 +15,19 @@ public class TreasureRoom implements TreasureRoomDoor {
 
     // access methods
     public synchronized void acquireReadAccess(String actorName) {
-        Catalogue.log(actorName + " has entered");
+        Catalogue.log(actorName + " has entered the treasure room");
     }
 
     public synchronized void acquireWriteAccess(String actorName) {
-        Catalogue.log(actorName + " has entered");
+        Catalogue.log(actorName + " has entered the treasure room");
     }
 
     public synchronized void releaseReadAccess(String actorName) {
-        Catalogue.log(actorName + " has left");
+        Catalogue.log(actorName + " has left the treasure room");
     }
 
     public synchronized void releaseWriteAccess(String actorName) {
-        Catalogue.log(actorName + " has left");
+        Catalogue.log(actorName + " has left the treasure room");
     }
 
     // interact methods

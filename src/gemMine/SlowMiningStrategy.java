@@ -12,6 +12,7 @@ public class SlowMiningStrategy implements MiningStrategy {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+        //mines only jewels
         return Gem.values()[rand.nextInt(Gem.values().length-2)];
     }
 }

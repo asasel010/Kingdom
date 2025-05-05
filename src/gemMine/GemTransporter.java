@@ -18,7 +18,6 @@ public class GemTransporter implements Runnable {
         this.name = name;
     }
 
-
     @Override
     public void run() {
         while (true) {
@@ -49,6 +48,7 @@ public class GemTransporter implements Runnable {
             } catch (InterruptedException e) {
                 Catalogue.log(name + " was interrupted during transport.");
                 Thread.currentThread().interrupt();
+                break;
             }
         }
     }

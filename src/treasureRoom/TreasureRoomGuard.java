@@ -20,7 +20,7 @@ public class TreasureRoomGuard implements TreasureRoomDoor {
     @Override
     public synchronized void acquireReadAccess(String actorName) {
         Catalogue.log(actorName + " wants to acquire reading access to the Treasure Room.");
-        while (writers > 0 || writeRequests > 0) {
+        while (writers > 0) {
             try {
                 wait();
             } catch (InterruptedException e) {

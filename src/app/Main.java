@@ -10,11 +10,12 @@ public class Main {
         TreasureRoomDoor guardedTreasureRoom = new TreasureRoomGuard(treasureRoom);
 
         GemDeposit deposit = new GemDeposit(10);
-        MiningStrategy strategy1 = new SlowMiningStrategy();
-        MiningStrategy strategy2 = new FastMiningStrategy();
 
-        Thread worker1 = new Thread(new GemMineWorker(deposit, strategy1), "Worker-1");
-        Thread worker2 = new Thread(new GemMineWorker(deposit, strategy2), "Worker-2");
+        MiningStrategy strategy1 = new FastMiningStrategy();
+        MiningStrategy strategy2 = new SlowMiningStrategy();
+
+        Thread worker1 = new Thread(new GemMineWorker(deposit, strategy1, "Worker-1"));
+        Thread worker2 = new Thread(new GemMineWorker(deposit, strategy2, "Worker-2"));
 
         Thread transporter1 = new Thread(new GemTransporter(deposit, guardedTreasureRoom, "Transporter-1"));
         Thread transporter2 = new Thread(new GemTransporter(deposit, guardedTreasureRoom, "Transporter-2"));
@@ -40,5 +41,7 @@ public class Main {
         worker2.interrupt();
         transporter1.interrupt();
         transporter2.interrupt();
+        accountant1.interrupt();
+        king.interrupt();
     }
 }

@@ -1,8 +1,6 @@
 package gemMine;
 
 import utils.Catalogue;
-import utils.ListADT;
-import utils.MyArrayList;
 
 //blocking queue adapter
 public class GemDeposit {

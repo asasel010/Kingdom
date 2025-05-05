@@ -29,8 +29,8 @@ public class Accountant implements Runnable {
                 Catalogue.log(name + " counted total treasure worth: " + totalValue);
 
                 treasureRoom.releaseReadAccess(name);
-
                 Thread.sleep(10000);
+
             } catch (InterruptedException e) {
                 Catalogue.log(name + " was interrupted.");
                 Thread.currentThread().interrupt();
