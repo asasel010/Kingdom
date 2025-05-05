@@ -29,8 +29,4 @@ public class GemDeposit {
         notifyAll();
         return gem;
     }
-
-    public synchronized int size() {
-        return queue.size();
-    }
 }
